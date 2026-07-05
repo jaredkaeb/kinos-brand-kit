@@ -1,0 +1,330 @@
+/* ============================================================
+   Kino's Coffee — Brand Tokens  (v2 — white-first)
+   Clean white ground, Kinos Orange (#F9AC3A) for action,
+   slate blue (#39566F) for structure. Cream + bean are reserved
+   for packaging / story moments only. Pairs with Joshua 1:9.
+   ============================================================ */
+
+/* ---------- Webfonts ----------
+   - Figtree (UI + body + most headings) — warm, friendly, readable.
+     This is the workhorse: app screens, product, headings.
+   - Barlow Condensed Black Italic (display) — bold "KINOS COFFEE"
+     wordmark voice. IMPACT ONLY: heroes, signage, packaging.
+   - Pacifico (script accent) — the "Kino's" wordmark feel.
+     Short flourishes only, never running copy.
+   - JetBrains Mono (code, receipts).
+*/
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Pacifico&display=swap");
+
+:root {
+  /* ---------- Brand colors ---------- */
+  --kinos-orange:        #F9AC3A; /* Hero — the logo, the sun, the buttons */
+  --kinos-orange-dark:   #E1962B; /* Hover / pressed */
+  --kinos-orange-deep:   #C77F16; /* Orange text/links on white when needed */
+  --kinos-orange-light:  #FBC978; /* Soft fill */
+
+  --kinos-slate:         #39566F; /* Slate blue — the true partner to orange */
+  --kinos-slate-dark:    #2C4257; /* Pressed slate, footer, dark sections */
+  --kinos-slate-light:   #A8BDD0; /* Tints / chips on slate */
+
+  --kinos-warm-gray:     #6E6E6E; /* Neutral accent gray */
+
+  /* Packaging-only warmth — NOT for everyday surfaces */
+  --kinos-cream:         #FBF4E7; /* Bag / postcard wash */
+  --kinos-cream-deep:    #F2E8CF; /* Break on cream */
+  --kinos-bean:          #1D2A35; /* Darkest ink (now slate-black, not brown) */
+  --kinos-bean-soft:     #4C5A66; /* Body on cream */
+
+  /* ---------- Neutrals (cool, slate-leaning) ---------- */
+  --ink:                 #1D2A35; /* Headings on white */
+  --ink-1:               #26333D; /* Body strong */
+  --ink-2:               #4C5A66; /* Secondary body */
+  --ink-3:               #6B7A85; /* Muted */
+  --ink-4:               #8493A0; /* Captions, placeholder */
+  --ink-5:               #C3CDD4; /* Disabled */
+
+  --surface:             #FFFFFF; /* Default surface — everywhere */
+  --surface-2:           #F7F9FA; /* App backdrop — cool white */
+  --surface-3:           #F0F3F5; /* Section, sidebar */
+  --surface-4:           #E7EBEE; /* Border / divider */
+
+  /* ---------- Semantic ---------- */
+  --success:             #1F8A5B;
+  --success-bg:          #D9F2E5;
+  --warning:             #C97A0D;   /* shaded toward Kinos orange */
+  --warning-bg:          #FCEACB;
+  --error:               #C0392B;
+  --error-bg:            #FBE4DF;
+  --info:                #39566F;   /* uses brand slate */
+  --info-bg:             #E4EAF0;
+
+  /* ---------- Semantic aliases ---------- */
+  --fg-1: var(--ink);
+  --fg-2: var(--ink-2);
+  --fg-3: var(--ink-3);
+  --fg-4: var(--ink-4);
+  --bg-1: var(--surface);
+  --bg-2: var(--surface-2);
+  --bg-3: var(--surface-3);
+  --border: var(--surface-4);
+
+  /* ---------- Radii ---------- */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;   /* cards, inputs */
+  --radius-lg: 14px;
+  --radius-xl: 20px;   /* hero cards */
+  --radius-pill: 9999px;
+
+  /* ---------- Shadows (cool, low-contrast) ---------- */
+  --shadow-xs: 0 1px 2px rgba(29, 42, 53, 0.05);
+  --shadow-sm: 0 1px 3px rgba(29, 42, 53, 0.08), 0 1px 2px rgba(29,42,53,0.04);
+  --shadow-md: 0 6px 14px rgba(29, 42, 53, 0.08), 0 2px 4px rgba(29,42,53,0.04);
+  --shadow-lg: 0 18px 40px rgba(29, 42, 53, 0.12), 0 4px 10px rgba(29,42,53,0.06);
+  --shadow-orange: 0 12px 28px rgba(249, 172, 58, 0.35);
+
+  /* ---------- Spacing (4px base) ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* ---------- Typography ---------- */
+  --font-display: "Barlow Condensed", "Oswald", "Arial Narrow", sans-serif;
+  --font-script:  "Pacifico", "Brush Script MT", cursive;
+  --font-sans:    "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* UI headings use Figtree; marketing display stays big */
+  --fs-hero:    104px;
+  --fs-display: 72px;
+  --fs-h1:      46px;
+  --fs-h2:      34px;
+  --fs-h3:      24px;
+  --fs-h4:      20px;
+  --fs-h5:      18px;
+  --fs-body:    16px;
+  --fs-sm:      14px;
+  --fs-xs:      12px;
+  --fs-eyebrow: 12px;
+
+  --lh-tight: 0.95;
+  --lh-snug:  1.15;
+  --lh-base:  1.55;
+  --lh-loose: 1.7;
+
+  --fw-reg: 400;
+  --fw-med: 500;
+  --fw-semi: 600;
+  --fw-bold: 700;
+  --fw-black: 800;
+  --fw-ultra: 900;
+
+  --tracking-tight: -0.02em;
+  --tracking-display: -0.02em;
+  --tracking-eyebrow: 0.18em;
+}
+
+/* ============================================================
+   Base semantic styles
+   ============================================================ */
+
+html, body {
+  font-family: var(--font-sans);
+  color: var(--fg-1);
+  background: var(--bg-1);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: var(--fs-body);
+  line-height: var(--lh-base);
+}
+
+/* Headings default to the FRIENDLY sans (Figtree), sentence case.
+   For the bold sign-painted voice, opt in with .display / .hero-title. */
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-sans);
+  color: var(--fg-1);
+  font-weight: var(--fw-black);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--lh-snug);
+  font-style: normal;
+  text-transform: none;
+  margin: 0;
+}
+h1 { font-size: var(--fs-h1); letter-spacing: -0.03em; line-height: 1.03; }
+h2 { font-size: var(--fs-h2); letter-spacing: -0.025em; line-height: 1.08; }
+h3 { font-size: var(--fs-h3); font-weight: var(--fw-black); }
+h4 { font-size: var(--fs-h4); font-weight: var(--fw-bold); }
+h5 { font-size: var(--fs-h5); font-weight: var(--fw-bold); letter-spacing: 0; }
+
+p { margin: 0; color: var(--fg-2); }
+
+small, .text-sm { font-size: var(--fs-sm); color: var(--fg-3); }
+.text-xs { font-size: var(--fs-xs); color: var(--fg-3); }
+
+a {
+  color: var(--kinos-slate);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+a:hover { color: var(--kinos-slate-dark); border-bottom-color: currentColor; }
+
+code, pre, kbd {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  background: var(--bg-3);
+  border-radius: var(--radius-xs);
+  padding: 0.1em 0.4em;
+}
+
+/* ---------- Display utilities (the BOLD voice — opt in) ---------- */
+.display {
+  font-family: var(--font-display);
+  font-size: var(--fs-display);
+  font-weight: var(--fw-ultra);
+  font-style: italic;
+  letter-spacing: var(--tracking-display);
+  line-height: var(--lh-tight);
+  color: var(--fg-1);
+  text-transform: uppercase;
+}
+.display .accent { color: var(--kinos-orange); }
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
+  font-weight: var(--fw-ultra);
+  font-style: italic;
+  letter-spacing: -0.025em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0.005em;
+  text-transform: none;
+  color: var(--kinos-orange);
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--fs-eyebrow);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--kinos-slate);
+}
+
+/* Body utility */
+.lede {
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--fg-2);
+  max-width: 60ch;
+}
+
+/* ---------- Focus ring ---------- */
+:where(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--kinos-orange);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ============================================================
+   Brand backgrounds
+   White is the DEFAULT — reach for these only on purpose.
+   ============================================================ */
+
+/* Cool white section wash — the everyday alternate to pure white */
+.bg-cloud {
+  background-color: var(--surface-2);
+}
+
+/* Slate — structure, headers, footers, dark hero variant */
+.bg-slate {
+  background-color: var(--kinos-slate);
+  color: #FFFFFF;
+}
+.bg-slate h1, .bg-slate h2, .bg-slate h3 { color: #FFFFFF; }
+.bg-slate p { color: rgba(255, 255, 255, 0.82); }
+
+.bg-slate-deep {
+  background-color: var(--kinos-slate-dark);
+  color: #FFFFFF;
+}
+.bg-slate-deep h1, .bg-slate-deep h2, .bg-slate-deep h3 { color: #FFFFFF; }
+.bg-slate-deep p { color: rgba(255, 255, 255, 0.78); }
+
+/* Orange steam pattern — for hero blocks. Soft cross-hatch. */
+.bg-orange-steam {
+  background-color: var(--kinos-orange);
+  background-image:
+    radial-gradient(rgba(255,255,255,0.22) 1.4px, transparent 1.8px),
+    radial-gradient(rgba(255,255,255,0.10) 1.2px, transparent 1.6px);
+  background-size: 28px 28px, 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* Cream paper — PACKAGING & STORY ONLY, not an everyday backdrop */
+.bg-cream {
+  background-color: var(--kinos-cream);
+}
+.bg-cream-paper {
+  background-color: var(--kinos-cream);
+  background-image:
+    radial-gradient(rgba(57,86,111,0.06) 1px, transparent 1.4px),
+    radial-gradient(rgba(57,86,111,0.04) 1px, transparent 1.4px);
+  background-size: 24px 24px, 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+/* ---------- Button primitives ---------- */
+.btn {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-bold);
+  font-size: 15px;
+  letter-spacing: 0.005em;
+  border-radius: var(--radius-pill);
+  padding: 14px 26px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: background 150ms ease, color 150ms ease, transform 100ms ease, box-shadow 150ms ease;
+  line-height: 1;
+}
+.btn-primary {
+  background: var(--kinos-orange);
+  color: #1D2A35;
+}
+.btn-primary:hover { background: var(--kinos-orange-dark); color: #1D2A35; }
+.btn-primary:active { transform: translateY(1px); }
+
+.btn-secondary {
+  background: #FFFFFF;
+  color: var(--kinos-slate);
+  border-color: var(--surface-4);
+}
+.btn-secondary:hover { background: var(--surface-3); }
+
+.btn-dark {
+  background: var(--kinos-slate);
+  color: #FFFFFF;
+}
+.btn-dark:hover { background: var(--kinos-slate-dark); }
+
+.btn-lg { font-size: 16px; padding: 16px 30px; }
+.btn-sm { font-size: 13px; padding: 10px 18px; }

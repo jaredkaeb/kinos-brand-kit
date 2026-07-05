@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kino's Coffee — A neighborhood roaster in Cissna Park, IL</title>
+<link rel="icon" href="../../assets/kinos-favicon.png">
+<link rel="stylesheet" href="../../colors_and_type.css">
+<style>
+  body { background: #fff; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 32px; }
+
+  /* ---- Nav ---- */
+  nav.top { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  .nav-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+  .nav-logo { display: flex; align-items: center; gap: 12px; }
+  .nav-logo img { height: 38px; width: auto; }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { color: var(--ink-2); font-weight: 600; font-size: 14.5px; border: none; }
+  .nav-links a:hover { color: var(--kinos-slate); }
+  .nav-cta { display: flex; gap: 10px; align-items: center; }
+
+  /* ---- Hero ---- */
+  .hero { padding: 64px 0 0; position: relative; }
+  .hero-inner { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
+  .hero h1 { font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: clamp(72px, 9vw, 120px); line-height: 0.88; letter-spacing: -0.025em; text-transform: uppercase; color: var(--ink); }
+  .hero h1 .accent { color: var(--kinos-orange); }
+  .hero .lede { margin: 22px 0 32px; font-size: 19px; color: var(--ink-2); max-width: 52ch; line-height: 1.55; }
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero-meta { display: flex; gap: 28px; margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--border); }
+  .hero-meta div { font-size: 13px; color: var(--ink-3); }
+  .hero-meta strong { display: block; font-family: var(--font-display); font-weight: 900; font-style: italic; font-size: 28px; color: var(--ink); letter-spacing: -0.015em; margin-bottom: 2px; }
+  .hero-art { position: relative; }
+  .hero-photo { aspect-ratio: 4/5; background: var(--surface-3); border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-lg); }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-badge { position: absolute; bottom: -22px; left: -28px; width: 152px; height: 152px; border-radius: 50%; background: var(--kinos-orange); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-orange); transform: rotate(-12deg); }
+  .hero-badge .script { font-family: var(--font-script); color: #fff; font-size: 38px; line-height: 1; text-align: center; }
+  .hero-badge .script small { display: block; font-family: var(--font-sans); font-style: normal; font-weight: 700; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.9); margin-top: 4px; }
+
+  /* Ticker — slate structure band */
+  .ticker { margin-top: 80px; background: var(--kinos-slate); color: #fff; overflow: hidden; }
+  .ticker-track { display: flex; gap: 60px; padding: 18px 0; animation: tick 28s linear infinite; white-space: nowrap; font-family: var(--font-display); font-weight: 900; font-style: italic; font-size: 22px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .ticker-track span { display: inline-flex; align-items: center; gap: 18px; }
+  .ticker-track .dot { width: 8px; height: 8px; background: var(--kinos-orange); border-radius: 50%; }
+  @keyframes tick { to { transform: translateX(-50%); } }
+
+  /* ---- Section: menu ---- */
+  section { padding: 96px 0; }
+  .section-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 36px; gap: 32px; }
+  .section-head h2 { font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 72px; line-height: 0.95; letter-spacing: -0.02em; text-transform: uppercase; max-width: 18ch; color: var(--ink); }
+  .section-head h2 .accent { color: var(--kinos-orange); }
+  .section-head p { color: var(--ink-2); font-size: 17px; max-width: 38ch; }
+
+  .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .menu-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; transition: transform 200ms ease, box-shadow 200ms ease; }
+  .menu-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .menu-card .img { aspect-ratio: 4/3; overflow: hidden; background: var(--surface-3); }
+  .menu-card .img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .menu-card .body { padding: 22px 24px 26px; }
+  .menu-card .chip { display: inline-block; padding: 4px 10px; font-size: 11px; font-weight: 700; border-radius: var(--radius-pill); background: var(--info-bg); color: var(--kinos-slate); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
+  .menu-card h3 { font-family: var(--font-sans); font-style: normal; font-weight: 700; font-size: 22px; letter-spacing: -0.015em; margin-bottom: 6px; color: var(--ink); }
+  .menu-card p { color: var(--ink-3); font-size: 14.5px; min-height: 42px; }
+  .menu-card .row { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; }
+  .menu-card .price { font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 32px; color: var(--ink); letter-spacing: -0.02em; }
+
+  /* ---- Story — the one deliberate cream moment (packaging/story) ---- */
+  .story { background: var(--kinos-cream); }
+  .story-paper { background-image: radial-gradient(rgba(57,86,111,0.06) 1px, transparent 1.4px), radial-gradient(rgba(57,86,111,0.04) 1px, transparent 1.4px); background-size: 24px 24px, 24px 24px; background-position: 0 0, 12px 12px; }
+  .story-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .story-text .eyebrow { color: var(--kinos-slate); margin-bottom: 18px; }
+  .story-text h2 { font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 64px; line-height: 0.95; letter-spacing: -0.02em; text-transform: uppercase; color: var(--ink); margin-bottom: 24px; }
+  .story-text p { color: var(--ink-2); font-size: 17px; max-width: 48ch; margin-bottom: 16px; }
+  .story-text .verse { margin-top: 28px; padding: 20px 24px; border-left: 3px solid var(--kinos-orange); background: rgba(255,255,255,0.6); border-radius: 4px; }
+  .story-text .verse .v { font-family: var(--font-script); font-size: 22px; color: var(--kinos-orange); margin-bottom: 8px; }
+  .story-text .verse .ref { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.16em; color: var(--ink-3); text-transform: uppercase; }
+  .story-art { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; aspect-ratio: 1; }
+  .story-art .pic { border-radius: var(--radius-md); overflow: hidden; background: #fff; }
+  .story-art .pic img { width: 100%; height: 100%; object-fit: cover; }
+  .story-art .pic.tall { grid-row: span 2; }
+
+  /* ---- CTA band ---- */
+  .cta-band { background: var(--kinos-orange); position: relative; overflow: hidden; padding: 96px 0; }
+  .cta-band::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,0.18) 1.4px, transparent 1.8px), radial-gradient(rgba(255,255,255,0.08) 1.2px, transparent 1.6px); background-size: 28px 28px, 28px 28px; background-position: 0 0, 14px 14px; }
+  .cta-inner { position: relative; display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; }
+  .cta-band h2 { font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 88px; line-height: 0.9; letter-spacing: -0.025em; text-transform: uppercase; color: var(--ink); }
+  .cta-band p { color: rgba(29,42,53,0.78); font-size: 18px; margin-top: 20px; max-width: 40ch; }
+  .cta-actions { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  .cta-band .btn-dark { background: var(--kinos-slate); color: #fff; }
+  .cta-band .btn-dark:hover { background: var(--kinos-slate-dark); }
+  .qr { display: flex; gap: 14px; align-items: center; margin-top: 20px; padding: 14px; background: rgba(255,255,255,0.6); border-radius: var(--radius-md); }
+  .qr .sq { width: 64px; height: 64px; background: var(--kinos-slate); border-radius: 6px; display: grid; grid-template-columns: repeat(6,1fr); grid-template-rows: repeat(6,1fr); padding: 6px; gap: 1px; }
+  .qr .sq i { background: var(--kinos-orange); }
+  .qr small { font-family: var(--font-mono); font-size: 11px; color: var(--kinos-slate-dark); letter-spacing: 0.04em; }
+  .qr b { display: block; font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 22px; color: var(--ink); margin-bottom: 4px; letter-spacing: -0.01em; }
+
+  /* ---- Locations ---- */
+  .locations { background: var(--surface-2); }
+  .loc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 36px; }
+  .loc-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; display: flex; gap: 22px; }
+  .loc-card .pin { width: 56px; height: 56px; border-radius: 50%; background: var(--info-bg); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--kinos-slate); font-family: var(--font-display); font-weight: 900; font-style: italic; font-size: 22px; }
+  .loc-card h3 { font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 32px; letter-spacing: -0.015em; text-transform: uppercase; color: var(--ink); margin-bottom: 4px; }
+  .loc-card address { font-style: normal; color: var(--ink-2); font-size: 15px; margin-bottom: 14px; }
+  .loc-card .hours { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); letter-spacing: 0.04em; }
+  .loc-card .hours div { display: flex; justify-content: space-between; padding: 4px 0; border-top: 1px dashed var(--border); }
+  .loc-card .hours div:first-child { border-top: none; }
+
+  /* ---- Footer ---- */
+  footer { background: var(--kinos-slate-dark); color: #fff; padding: 80px 0 36px; }
+  .foot-inner { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; }
+  footer .foot-logo img { height: 40px; width: auto; }
+  footer p { color: rgba(255,255,255,0.7); font-size: 14px; max-width: 32ch; margin-top: 16px; }
+  footer h5 { font-family: var(--font-sans); font-style: normal; font-weight: 700; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--kinos-orange); margin-bottom: 14px; }
+  footer ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  footer ul a { color: rgba(255,255,255,0.8); font-size: 14.5px; border: none; }
+  footer ul a:hover { color: var(--kinos-orange); }
+  .verse-line { margin-top: 52px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.18); display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 12px; color: rgba(255,255,255,0.6); letter-spacing: 0.06em; }
+  .verse-line .script-line { font-family: var(--font-script); font-size: 20px; color: var(--kinos-orange); letter-spacing: 0.01em; }
+
+  @media (max-width: 960px) {
+    .hero-inner, .story-inner, .cta-inner, .foot-inner, .loc-grid, .menu-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 64px; }
+    section { padding: 64px 0; }
+  }
+</style>
+</head>
+<body data-screen-label="Marketing — Kino's Coffee">
+
+<nav class="top">
+  <div class="wrap nav-row">
+    <a href="#" class="nav-logo" style="border:none;">
+      <img src="../../assets/kinos-script-logo.png" alt="Kino's Coffee">
+    </a>
+    <div class="nav-links">
+      <a href="#menu">Menu</a>
+      <a href="#story">Our Story</a>
+      <a href="#locations">Locations</a>
+      <a href="#gift">Gift Cards</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#" style="color:var(--ink-2);font-weight:600;font-size:14px;border:none;">Sign in</a>
+      <a href="#order" class="btn btn-primary btn-sm" style="text-decoration:none;">Order Ahead</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow">SINCE 2019 · CISSNA PARK &amp; PAXTON, IL</div>
+      <h1>Brewed<br>Bold.<br><span class="accent">Served Warm.</span></h1>
+      <p class="lede">A small-town coffee shop with big-city espresso and breakfast-counter charm. Order ahead, pick up at the bar, savor on the porch — same warm hello every time.</p>
+      <div class="hero-ctas">
+        <a href="#order" class="btn btn-primary btn-lg" style="text-decoration:none;">Order Ahead</a>
+        <a href="#menu" class="btn btn-secondary btn-lg" style="text-decoration:none;">See the Menu</a>
+      </div>
+      <div class="hero-meta">
+        <div><strong>2</strong>cafe locations</div>
+        <div><strong>34</strong>house drinks</div>
+        <div><strong>6 am</strong>doors open</div>
+        <div><strong>4.9★</strong>guest rating</div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="hero-photo"><img src="../../assets/photo-iced-latte.jpeg" alt="Iced latte at the cafe bar"></div>
+      <div class="hero-badge"><div class="script">Kino's<small>since 2019</small></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span>HAND-PULLED ESPRESSO<i class="dot"></i></span>
+    <span>SMALL-TOWN HOSPITALITY<i class="dot"></i></span>
+    <span>BREAKFAST BISCUITS &amp; CASSEROLE<i class="dot"></i></span>
+    <span>JOSHUA 1:9 — BE STRONG &amp; COURAGEOUS<i class="dot"></i></span>
+    <span>ORDER-AHEAD READY IN 7 MIN<i class="dot"></i></span>
+    <span>HAND-PULLED ESPRESSO<i class="dot"></i></span>
+    <span>SMALL-TOWN HOSPITALITY<i class="dot"></i></span>
+    <span>BREAKFAST BISCUITS &amp; CASSEROLE<i class="dot"></i></span>
+    <span>JOSHUA 1:9 — BE STRONG &amp; COURAGEOUS<i class="dot"></i></span>
+    <span>ORDER-AHEAD READY IN 7 MIN<i class="dot"></i></span>
+  </div>
+</div>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>The <span class="accent">Bar.</span><br>House drinks worth a detour.</h2>
+      <p>Espresso, cold-pressed lemonades, energy drinks shaken to color, and a breakfast plate that fixes the morning.</p>
+    </div>
+    <div class="menu-grid">
+      <article class="menu-card">
+        <div class="img"><img src="../../assets/photo-iced-latte.jpeg" alt=""></div>
+        <div class="body">
+          <span class="chip">House favorite</span>
+          <h3>Iced Latte</h3>
+          <p>Ice, cold milk, two pulls of espresso. Sweet or not, your call.</p>
+          <div class="row"><span class="price">$4.50</span><button class="btn btn-primary btn-sm">Add</button></div>
+        </div>
+      </article>
+      <article class="menu-card">
+        <div class="img"><img src="../../assets/photo-cappuccino.jpeg" alt=""></div>
+        <div class="body">
+          <span class="chip" style="background:var(--success-bg);color:var(--success);">Seasonal</span>
+          <h3>Matcha Cloud</h3>
+          <p>Stone-ground matcha, oat milk, whipped cream cap.</p>
+          <div class="row"><span class="price">$5.25</span><button class="btn btn-primary btn-sm">Add</button></div>
+        </div>
+      </article>
+      <article class="menu-card">
+        <div class="img"><img src="../../assets/photo-drinks-pair.jpeg" alt=""></div>
+        <div class="body">
+          <span class="chip" style="background:var(--warning-bg);color:var(--warning);">Energy</span>
+          <h3>The Sonik — Twister</h3>
+          <p>Red Bull, citrus, pick-your-color syrup. 16oz.</p>
+          <div class="row"><span class="price">$5.50</span><button class="btn btn-primary btn-sm">Add</button></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="story" class="story story-paper">
+  <div class="wrap story-inner">
+    <div class="story-text">
+      <div class="eyebrow">OUR STORY</div>
+      <h2>A cafe<br>built on<br>good mornings.</h2>
+      <p>Kino's started behind a single espresso machine in Cissna Park — Betza pulling shots before sunrise, Jared wiping down the counter, a regulars list of fourteen names by week three.</p>
+      <p>Six years in, we're still the same shop: bigger menu, second location in Paxton, same hello at the door. We roast in small batches, we hire from the neighborhood, and we name half the drinks after the kid who asked for them first.</p>
+      <div class="verse">
+        <div class="v">Be strong and courageous. Do not be afraid.</div>
+        <div class="ref">JOSHUA 1:9</div>
+      </div>
+    </div>
+    <div class="story-art">
+      <div class="pic tall"><img src="../../assets/photo-cappuccino.jpeg" alt=""></div>
+      <div class="pic"><img src="../../assets/kinos-script-logo.png" alt="Kino's Coffee" style="object-fit:contain;padding:22px;background:#fff;"></div>
+      <div class="pic"><img src="../../assets/photo-drinks-pair.jpeg" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" id="order">
+  <div class="wrap cta-inner">
+    <div>
+      <h2>Order<br>ahead.<br>Skip<br>the line.</h2>
+      <p>Place your order from the porch, the parking lot, or two towns over. Pickup-ready in seven minutes flat — we'll text when it's set on the bar.</p>
+    </div>
+    <div class="cta-actions">
+      <button class="btn btn-dark btn-lg" style="font-size:17px;padding:18px 32px;">Get the Kino's App</button>
+      <button class="btn" style="background:transparent;color:var(--ink);border:1px solid rgba(29,42,53,0.4);">Order from the web</button>
+      <div class="qr">
+        <div class="sq" aria-hidden="true">
+          <i></i><i></i><i></i><i style="background:transparent;"></i><i></i><i></i>
+          <i></i><i style="background:transparent;"></i><i></i><i></i><i style="background:transparent;"></i><i></i>
+          <i></i><i></i><i style="background:transparent;"></i><i></i><i></i><i style="background:transparent;"></i>
+          <i style="background:transparent;"></i><i></i><i></i><i style="background:transparent;"></i><i></i><i></i>
+          <i></i><i style="background:transparent;"></i><i></i><i></i><i></i><i style="background:transparent;"></i>
+          <i></i><i></i><i style="background:transparent;"></i><i></i><i style="background:transparent;"></i><i></i>
+        </div>
+        <div>
+          <b>Point camera here</b>
+          <small>iOS &amp; Android · kinoscoffee.app</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="locations" class="locations">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Two<br>shops.<br><span class="accent">One hello.</span></h2>
+      <p>Both Illinois, both small towns, both pouring the same coffee. Stop by — we'll be the ones smiling at the door.</p>
+    </div>
+    <div class="loc-grid">
+      <article class="loc-card">
+        <div class="pin">CP</div>
+        <div style="flex:1;">
+          <h3>Cissna Park</h3>
+          <address>109 N 2nd St · Cissna Park, IL 60924</address>
+          <div class="hours">
+            <div><span>MON–FRI</span><span>6:00a — 4:00p</span></div>
+            <div><span>SATURDAY</span><span>7:00a — 2:00p</span></div>
+            <div><span>SUNDAY</span><span>closed · rest day</span></div>
+          </div>
+        </div>
+      </article>
+      <article class="loc-card">
+        <div class="pin">PX</div>
+        <div style="flex:1;">
+          <h3>Paxton</h3>
+          <address>103 N Market St · Paxton, IL 60957</address>
+          <div class="hours">
+            <div><span>MON–FRI</span><span>6:00a — 4:00p</span></div>
+            <div><span>SATURDAY</span><span>7:00a — 2:00p</span></div>
+            <div><span>SUNDAY</span><span>closed · rest day</span></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-inner">
+      <div>
+        <a href="#" class="foot-logo" style="border:none;display:inline-block;">
+          <img src="../../assets/kinos-script-white.png" alt="Kino's Coffee">
+        </a>
+        <p>A neighborhood coffee shop pouring small-batch espresso, cold-pressed drinks, and unhurried mornings since 2019.</p>
+      </div>
+      <div>
+        <h5>Visit</h5>
+        <ul>
+          <li><a href="#">Cissna Park, IL</a></li>
+          <li><a href="#">Paxton, IL</a></li>
+          <li><a href="#">Find a pop-up</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Order</h5>
+        <ul>
+          <li><a href="#">Order ahead</a></li>
+          <li><a href="#">Buy a gift card</a></li>
+          <li><a href="#">Redeem a card</a></li>
+          <li><a href="#">Catering</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Cafe</h5>
+        <ul>
+          <li><a href="#">Our story</a></li>
+          <li><a href="#">Jobs at Kino's</a></li>
+          <li><a href="#">Wholesale beans</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="verse-line">
+      <div>© 2026 Kino's Coffee, LLC · Cissna Park, IL</div>
+      <div class="script-line">be strong &amp; courageous</div>
+      <div>Joshua 1:9</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
